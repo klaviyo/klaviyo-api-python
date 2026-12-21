@@ -1,0 +1,8 @@
+# The lowest version setup.py allows of each runtime dependency. CI installs
+# the package with these and reruns the tests.
+# tests/test_dependencies.py keeps this file in step with setup.py.
+httpx==0.27.0
+pydantic==2.5.2
+typing_extensions==4.12.0
+urllib3==1.25.3
+python_dateutil==2.5.3

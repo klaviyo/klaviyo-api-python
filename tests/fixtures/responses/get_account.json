@@ -1,0 +1,34 @@
+{
+  "data": {
+    "type": "account",
+    "id": "AbC123",
+    "attributes": {
+      "test_account": false,
+      "contact_information": {
+        "default_sender_name": "Klaviyo Demo",
+        "default_sender_email": "contact@klaviyo-demo.com",
+        "website_url": "https://www.klaviyo.com",
+        "organization_name": "Klaviyo Demo",
+        "street_address": {
+          "address1": "125 Summer Street",
+          "address2": "5th Floor",
+          "city": "Boston",
+          "region": "MA",
+          "country": "US",
+          "zip": "02110"
+        }
+      },
+      "industry": "Software / SaaS",
+      "timezone": "US/Eastern",
+      "preferred_currency": "USD",
+      "public_api_key": "AbC123",
+      "locale": "en-US"
+    },
+    "links": {
+      "self": "https://a.klaviyo.com/api/accounts/AbC123"
+    }
+  },
+  "links": {
+    "self": "https://a.klaviyo.com/api/accounts/AbC123"
+  }
+}

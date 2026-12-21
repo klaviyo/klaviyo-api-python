@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 NOTE: For more granular API-specific changes, please see our [API Changelog](https://developers.klaviyo.com/en/docs/changelog_)
 
+## [26.0.0b1] - revision 2026-10-15
+### Added
+
+- A new SDK, with `KlaviyoClient` (sync) and `AsyncKlaviyoClient` (async), alongside the existing `KlaviyoAPI`. See the README to get started, and [MIGRATING.md](MIGRATING.md) to move existing code over at your own pace.
+  - Typed parameters and response models for every endpoint. The package ships its type hints (`py.typed`).
+  - Shorter request bodies: pass `attributes=`, `relationships=` or `ids=` instead of the whole JSON:API document. The SDK fills in `type` and the ID. `body=` still takes the whole document.
+  - Pagination helpers, such as `iter_profiles()` (pages) and `iter_profiles_items()` (items).
+  - Response fields the SDK doesn't know yet are kept on the response object instead of raising an error.
+  - Beta APIs under `client.beta`, which warn with `KlaviyoBetaWarning`.
+  - `FilterBuilder`, available as `from klaviyo_api import FilterBuilder`.
+  - `inline_includes=True`, which puts included resources in place on each relationship.
+  - `raw_request()` for endpoints the SDK doesn't have yet, and `dict_responses=True` for plain dicts.
+  - Per-call options with `request_options=`, and per-block overrides with `client.options()`.
+  - Errors as exceptions for each kind of failure, such as `NotFoundError` and `RateLimitError`, with the API's `errors` list.
+  - Retries with backoff for rate limits and server errors, honoring `Retry-After`.
+
+### Changed
+
+- Requires Python 3.11 or later. On Python 3.7–3.10, pip keeps installing 25.x.
+- `KlaviyoAPI`, `openapi_client` and the rest of the 25.0.0 SDK are now bundled unchanged, so existing code keeps working. They always call revision `2026-10-15`.
+- `KlaviyoAPI` and `openapi_client` are deprecated: getting them from `klaviyo_api` warns with `KlaviyoDeprecationWarning`. They will be removed in a major release before October 2028, when revision `2026-10-15` retires. [MIGRATING.md](MIGRATING.md) explains how to move to `KlaviyoClient`, and how to silence the warning until then.
+- New dependencies: `httpx`, `pydantic` 2.5.2 or later, and `typing_extensions`. `aenum` and `setuptools` are no longer required.
+- The `User-Agent` header now names the client: `(sync)`, `(async)` or `(legacy)`.
+
 ## [25.0.0] - revision 2026-10-15
 ### Added
 - Brands API
