@@ -256,6 +256,7 @@ class ServiceTicketBulkImportJobResponseStatus(OpenStrEnum):
     Status of the job.
     """
 
+    queued = "queued"
     processing = "processing"
     complete = "complete"
 
