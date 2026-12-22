@@ -200,7 +200,7 @@ class AsyncActivityLogs(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -287,7 +287,7 @@ class AsyncActivityLogs(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -353,7 +353,7 @@ class AsyncActivityLogs(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `api_key.id`: `any`, `equals` (string) `auth_type`: `equals` (string) `application.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -398,7 +398,16 @@ class AsyncActivityLogs(Generic[_D]):
                     "operators": ["greater-or-equal", "less-than"],
                     "type": "datetime",
                 },
-                "status_code": {"operators": ["equals"], "type": "int"},
+                "status_code": {
+                    "operators": [
+                        "equals",
+                        "greater-or-equal",
+                        "greater-than",
+                        "less-or-equal",
+                        "less-than",
+                    ],
+                    "type": "int",
+                },
                 "method": {"operators": ["equals"]},
                 "revisions.request": {"operators": ["equals"]},
                 "revisions.release": {"operators": ["equals"]},

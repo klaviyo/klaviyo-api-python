@@ -36,7 +36,7 @@ class AgentKnowledgeFolderCreateSourceRequestParam(TypedDict, total=False):
     title: Required[str]
 
 
-class CreateAgentKnowledgeAttributes(TypedDict, total=False):
+class CreateAgentKnowledgeItemAttributes(TypedDict, total=False):
     source: Required[
         AgentKnowledgeSnippetCreateSourceRequestParam
         | AgentKnowledgeWebpageCreateSourceRequestParam
@@ -45,7 +45,7 @@ class CreateAgentKnowledgeAttributes(TypedDict, total=False):
     ]
 
 
-class CreateAgentKnowledgeRelationships(TypedDict, total=False):
+class CreateAgentKnowledgeItemRelationships(TypedDict, total=False):
     """Related resources, by ID."""
 
     parent: str
@@ -219,7 +219,7 @@ class QueryCustomerAgentValuesAttributes(TypedDict, total=False):
     filter: str | None
 
 
-class UpdateAgentKnowledgeAttributes(TypedDict, total=False):
+class UpdateAgentKnowledgeItemAttributes(TypedDict, total=False):
     title: str | None
     content: str | None
     question: str | None
@@ -295,7 +295,15 @@ class CustomerAgentCommunicationStyleRequestParam(TypedDict, total=False):
 
 class CustomerAgentHandoffUpdateRequestParam(TypedDict, total=False):
     mechanism: (
-        Literal["GORGIAS", "ZENDESK", "INBOX", "OTHER_EMAIL_BASED", "FALLBACK_MESSAGE"]
+        Literal[
+            "gorgias",
+            "zendesk",
+            "kustomer",
+            "gladly",
+            "inbox",
+            "other_email_based",
+            "fallback_message",
+        ]
         | None
     )
     fallback_message: str | None

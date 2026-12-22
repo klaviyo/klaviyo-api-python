@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 NOTE: For more granular API-specific changes, please see our [API Changelog](https://developers.klaviyo.com/en/docs/changelog_)
 
+## [26.0.0b2] - revision 2026-10-15
+### Changed
+
+- **Breaking (beta):** The agent knowledge methods on `client.beta.CustomerAgent` have new names. The old methods are removed, so switch to the new ones:
+  - `create_agent_knowledge()` → `create_agent_knowledge_item()`
+  - `get_agent_knowledge()` → `get_agent_knowledge_item()`
+  - `update_agent_knowledge()` → `update_agent_knowledge_item()`
+  - `delete_agent_knowledge()` → `delete_agent_knowledge_item()`
+  - The `CreateAgentKnowledgeAttributes`, `CreateAgentKnowledgeRelationships` and `UpdateAgentKnowledgeAttributes` parameter types are removed.
+- **Breaking (beta):** The agent knowledge resource type is now `agent-knowledge-item` instead of `agent-knowledge`.
+  - If you send a full request document with `body=` to create or update agent knowledge, set `type` to `agent-knowledge-item`.
+  - `AgentKnowledgeResourceIdentifier` and `AgentKnowledgeResourceName` are removed. The `parent` relationship on agent knowledge requests and responses now uses `AgentKnowledgeItemResourceIdentifier`.
+- **Breaking (beta):** The `fields_agent_knowledge` parameter is removed from these `client.beta.CustomerAgent` methods. Remove it from your calls:
+  - `create_agent_knowledge_file()`
+  - `list_agent_knowledge()`
+  - `iter_list_agent_knowledge()`
+  - `iter_list_agent_knowledge_items()`
+- **Breaking (beta):** On agent tools, `created` and `updated` have moved from `details` to the top level of the tool.
+  - Read `created` and `updated` from the `AgentToolResponse` object. They are no longer on `AgentToolCustomReadDetails`.
+  - In `fields_agent_tool`, replace `details.created` and `details.updated` with `created` and `updated`. This affects these `client.beta.CustomerAgent` methods:
+    - `get_agent_tool()`
+    - `get_agent_tools()`
+    - `iter_agent_tools()`
+    - `iter_agent_tools_items()`
+    - `create_agent_tool()`
+    - `update_agent_tool()`
+    - `get_tools_for_agent_secret()`
+    - `iter_tools_for_agent_secret()`
+    - `iter_tools_for_agent_secret_items()`
+
 ## [26.0.0b1] - revision 2026-10-15
 ### Added
 

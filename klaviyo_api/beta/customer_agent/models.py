@@ -12,9 +12,9 @@ from klaviyo_api._models import KlaviyoModel, KnownKinds, UnknownVariant
 from pydantic import AwareDatetime, ConfigDict, Field, RootModel
 
 
-class AgentKnowledgeResourceName(RootModel[Literal["agent-knowledge"]]):
+class AgentKnowledgeItemResourceName(RootModel[Literal["agent-knowledge-item"]]):
     root: Annotated[
-        Literal["agent-knowledge"], Field(title="AgentKnowledgeResourceName")
+        Literal["agent-knowledge-item"], Field(title="AgentKnowledgeItemResourceName")
     ]
 
 
@@ -30,17 +30,17 @@ class AgentKnowledgeResponseStatus(OpenStrEnum):
     rejected = "rejected"
 
 
-class AgentKnowledgeResourceIdentifier(KlaviyoModel):
+class AgentKnowledgeItemResourceIdentifier(KlaviyoModel):
     type: Annotated[
-        Literal["agent-knowledge"], Field(title="AgentKnowledgeResourceName")
-    ] = "agent-knowledge"
+        Literal["agent-knowledge-item"], Field(title="AgentKnowledgeItemResourceName")
+    ] = "agent-knowledge-item"
     id: str
 
 
 class AgentKnowledgeResponseRelationshipsParent(KlaviyoModel):
     data: Annotated[
-        AgentKnowledgeResourceIdentifier | None,
-        Field(title="AgentKnowledgeResourceIdentifier"),
+        AgentKnowledgeItemResourceIdentifier | None,
+        Field(title="AgentKnowledgeItemResourceIdentifier"),
     ] = None
 
 
@@ -76,8 +76,8 @@ class AgentKnowledgeUpdateRequestRequest(KlaviyoModel):
 class AgentKnowledgeUpdateRequestRequestData(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     type: Annotated[
-        Literal["agent-knowledge"], Field(title="AgentKnowledgeResourceName")
-    ] = "agent-knowledge"
+        Literal["agent-knowledge-item"], Field(title="AgentKnowledgeItemResourceName")
+    ] = "agent-knowledge-item"
     id: Annotated[
         str | None,
         Field(
@@ -708,12 +708,12 @@ class CustomerAgentChannelBlocker(OpenStrEnum):
     A reason a channel cannot be enabled.
     """
 
-    handoff_not_configured = "HANDOFF_NOT_CONFIGURED"
-    fallback_message_empty = "FALLBACK_MESSAGE_EMPTY"
-    helpdesk_not_connected = "HELPDESK_NOT_CONNECTED"
-    no_remaining_resolutions = "NO_REMAINING_RESOLUTIONS"
-    web_chat_not_enabled = "WEB_CHAT_NOT_ENABLED"
-    not_configurable_via_api = "NOT_CONFIGURABLE_VIA_API"
+    handoff_not_configured = "handoff_not_configured"
+    fallback_message_empty = "fallback_message_empty"
+    helpdesk_not_connected = "helpdesk_not_connected"
+    no_remaining_resolutions = "no_remaining_resolutions"
+    web_chat_not_enabled = "web_chat_not_enabled"
+    not_configurable_via_api = "not_configurable_via_api"
 
 
 class CustomerAgentChannelUpdateRequest(KlaviyoModel):
@@ -938,11 +938,13 @@ class CustomerAgentHandoffMechanism(OpenStrEnum):
     How the agent hands a shopper off to a human. Null when the account uses a mechanism this API does not expose.
     """
 
-    gorgias = "GORGIAS"
-    zendesk = "ZENDESK"
-    inbox = "INBOX"
-    other_email_based = "OTHER_EMAIL_BASED"
-    fallback_message = "FALLBACK_MESSAGE"
+    gorgias = "gorgias"
+    zendesk = "zendesk"
+    kustomer = "kustomer"
+    gladly = "gladly"
+    inbox = "inbox"
+    other_email_based = "other_email_based"
+    fallback_message = "fallback_message"
 
 
 class CustomerAgentHandoff(KlaviyoModel):
@@ -973,7 +975,7 @@ class CustomerAgentHandoff(KlaviyoModel):
     email_address: Annotated[
         str | None,
         Field(
-            description="Address handoffs are emailed to. Used when `mechanism` is `OTHER_EMAIL_BASED`."
+            description="Address handoffs are emailed to. Used when `mechanism` is `other_email_based`."
         ),
     ] = None
 
@@ -983,11 +985,13 @@ class CustomerAgentHandoffUpdateRequestMechanism(StrEnum):
     How the agent hands a shopper off to a human. Cannot be null. A helpdesk that is not connected is rejected.
     """
 
-    gorgias = "GORGIAS"
-    zendesk = "ZENDESK"
-    inbox = "INBOX"
-    other_email_based = "OTHER_EMAIL_BASED"
-    fallback_message = "FALLBACK_MESSAGE"
+    gorgias = "gorgias"
+    zendesk = "zendesk"
+    kustomer = "kustomer"
+    gladly = "gladly"
+    inbox = "inbox"
+    other_email_based = "other_email_based"
+    fallback_message = "fallback_message"
 
 
 class CustomerAgentHandoffUpdateRequest(KlaviyoModel):
@@ -1020,7 +1024,7 @@ class CustomerAgentHandoffUpdateRequest(KlaviyoModel):
     email_address: Annotated[
         str | None,
         Field(
-            description="Address handoffs are emailed to. Required when `mechanism` is `OTHER_EMAIL_BASED`."
+            description="Address handoffs are emailed to. Required when `mechanism` is `other_email_based`."
         ),
     ] = None
 
@@ -1561,8 +1565,8 @@ class ValuesStatistic(StrEnum):
 class AgentKnowledgeCreateRequestRequestRelationshipsParent(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     data: Annotated[
-        AgentKnowledgeResourceIdentifier,
-        Field(title="AgentKnowledgeResourceIdentifier"),
+        AgentKnowledgeItemResourceIdentifier,
+        Field(title="AgentKnowledgeItemResourceIdentifier"),
     ]
 
 
@@ -1619,7 +1623,7 @@ class AgentKnowledgeFolderResponseSource(KlaviyoModel):
     child_count: Annotated[
         int | None,
         Field(
-            description="Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}."
+            description="Number of knowledge items nested under this folder at any depth (nested folders don't count themselves, only their contents do). Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}."
         ),
     ] = None
 
@@ -1779,7 +1783,7 @@ class AgentKnowledgeWebpageResponseSource(KlaviyoModel):
     child_count: Annotated[
         int | None,
         Field(
-            description="Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge; null when fetched by id via GET /agent-knowledge/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet."
+            description="Total number of pages discovered beneath this webpage, at any depth, in every indexing state. Use it with `indexed_child_count` and `pending_child_count` to track the progress of a site crawl, which can take hours. Only populated when listed via GET /agent-knowledge-items; null when fetched by id via GET /agent-knowledge-items/{id}, and null for every non-webpage source. `0` is not null: it means a webpage with no pages beneath it yet."
         ),
     ] = None
     indexed_child_count: Annotated[
@@ -2532,7 +2536,7 @@ class CustomerAgentChannel(KlaviyoModel):
     blockers: Annotated[
         list[CustomerAgentChannelBlocker],
         Field(
-            description="Reasons the channel cannot be enabled. Read-only. Empty when the channel can be enabled. SMS and WhatsApp always report `NOT_CONFIGURABLE_VIA_API`."
+            description="Reasons the channel cannot be enabled. Read-only. Empty when the channel can be enabled. SMS and WhatsApp always report `not_configurable_via_api`."
         ),
     ]
 
@@ -3178,8 +3182,8 @@ class AgentKnowledgeCreateRequestRequest(KlaviyoModel):
 class AgentKnowledgeCreateRequestRequestData(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     type: Annotated[
-        Literal["agent-knowledge"], Field(title="AgentKnowledgeResourceName")
-    ] = "agent-knowledge"
+        Literal["agent-knowledge-item"], Field(title="AgentKnowledgeItemResourceName")
+    ] = "agent-knowledge-item"
     attributes: AgentKnowledgeCreateRequestRequest
     relationships: Annotated[
         AgentKnowledgeCreateRequestRequestRelationships | None,
@@ -3248,8 +3252,8 @@ class AgentKnowledgeResponse(KlaviyoModel):
 
 class AgentKnowledgeResponseData(KlaviyoModel):
     type: Annotated[
-        Literal["agent-knowledge"], Field(title="AgentKnowledgeResourceName")
-    ] = "agent-knowledge"
+        Literal["agent-knowledge-item"], Field(title="AgentKnowledgeItemResourceName")
+    ] = "agent-knowledge-item"
     id: Annotated[
         str, Field(description="Unique Agent Knowledge identifier.", examples=["123"])
     ]
@@ -3343,20 +3347,6 @@ class AgentToolCustomReadDetails(KlaviyoModel):
     max_retries: Annotated[
         int, Field(description="Maximum retry attempts for the tool call.")
     ]
-    created: Annotated[
-        AwareDatetime | None,
-        Field(
-            description="Date and time when the tool was created, if available.",
-            examples=["2022-11-08T00:00:00+00:00"],
-        ),
-    ] = None
-    updated: Annotated[
-        AwareDatetime | None,
-        Field(
-            description="Date and time when the tool was last updated, if available.",
-            examples=["2022-11-08T00:00:00+00:00"],
-        ),
-    ] = None
     type: Annotated[
         AgentToolCustomReadDetailsType | None,
         Field(
@@ -3426,6 +3416,20 @@ class AgentToolResponse(KlaviyoModel):
     ]
     public_name: Annotated[
         str | None, Field(description="Optional customer-facing name for the tool.")
+    ] = None
+    created: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="Date and time when the tool was created. Null for Klaviyo tools.",
+            examples=["2022-11-08T00:00:00+00:00"],
+        ),
+    ] = None
+    updated: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="Date and time when the tool was last updated. Null for Klaviyo tools.",
+            examples=["2022-11-08T00:00:00+00:00"],
+        ),
     ] = None
 
 

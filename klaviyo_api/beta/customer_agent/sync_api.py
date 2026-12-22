@@ -93,8 +93,8 @@ from .models import (
 )
 
 from .params import (
-    CreateAgentKnowledgeAttributes,
-    CreateAgentKnowledgeRelationships,
+    CreateAgentKnowledgeItemAttributes,
+    CreateAgentKnowledgeItemRelationships,
     CreateAgentSecretAttributes,
     CreateAgentSkillAttributes,
     CreateAgentSkillRelationships,
@@ -109,7 +109,7 @@ from .params import (
     QueryCustomerAgentSkillValuesAttributes,
     QueryCustomerAgentToolValuesAttributes,
     QueryCustomerAgentValuesAttributes,
-    UpdateAgentKnowledgeAttributes,
+    UpdateAgentKnowledgeItemAttributes,
     UpdateAgentSecretAttributes,
     UpdateAgentSkillAttributes,
     UpdateAgentSkillRelationships,
@@ -122,7 +122,7 @@ from .params import (
 if TYPE_CHECKING:
     from klaviyo_api._sync_transport import _SyncTransport
 
-_AgentKnowledgeFields = Literal[
+_AgentKnowledgeItemFields = Literal[
     "countries",
     "created",
     "error",
@@ -161,20 +161,20 @@ _AgentSkillFields = Literal[
     "updated",
 ]
 _AgentToolFields = Literal[
+    "created",
     "details",
     "details.config_params",
-    "details.created",
     "details.max_retries",
     "details.protocol",
     "details.request_template",
     "details.timeout_seconds",
     "details.type",
-    "details.updated",
     "details.variables",
     "id",
     "name",
     "public_description",
     "public_name",
+    "updated",
 ]
 _CustomerAgentConversationContextFields = Literal["entries", "event_type", "id"]
 _CustomerAgentConversationFields = Literal[
@@ -230,79 +230,6 @@ class CustomerAgent(Generic[_D]):
         self._return_dict = return_dict
 
     @requires_dict_responses_for_sparse_fields
-    def create_agent_knowledge(
-        self,
-        body: AgentKnowledgeCreateRequestRequestDataWrapper
-        | dict[str, Any]
-        | None = None,
-        *,
-        attributes: CreateAgentKnowledgeAttributes
-        | AgentKnowledgeCreateRequestRequest
-        | None = None,
-        relationships: CreateAgentKnowledgeRelationships | None = None,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
-            Field(description="Return only a subset of fields in the response."),
-        ] = None,
-        request_options: RequestOptions | None = None,
-    ) -> AgentKnowledgeResponseDataWrapper | _D | None:
-        """Create Agent Knowledge.
-
-        Adds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.
-
-        Scopes: `agents:write`.
-        Rate limit: Burst: 3/s · Steady: 60/m.
-
-        Pass the request body as `attributes=` and `relationships=`, and the SDK
-        builds the JSON:API document; or pass the whole document as `body=`.
-        """
-        path = "/api/agent-knowledge"
-        params: dict[str, Any] = {}
-        if fields_agent_knowledge is not None:
-            params["fields[agent-knowledge]"] = ",".join(
-                str(_x) for _x in fields_agent_knowledge
-            )
-        payload = _build_body(
-            AgentKnowledgeCreateRequestRequestDataWrapper,
-            body,
-            resource_type="agent-knowledge",
-            attributes=attributes,
-            relationships=relationships,
-            relationship_spec={"parent": ("parent", "agent-knowledge", False)},
-            required=True,
-        )
-        raw = self._t.request(
-            "POST",
-            path,
-            params=params or None,
-            json=payload,
-            revision=_BETA_REVISION,
-            options=request_options,
-        )
-        return cast(
-            "AgentKnowledgeResponseDataWrapper | _D | None",
-            _to_response(
-                AgentKnowledgeResponseDataWrapper,
-                raw,
-                return_dict=self._return_dict,
-                nullable=True,
-            ),
-        )
-
-    setattr(
-        create_agent_knowledge,
-        "__metadata__",
-        EndpointMeta(
-            method="POST",
-            path="/api/agent-knowledge",
-            summary="Create Agent Knowledge",
-            description="Adds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.\n\nTitles are unique across every knowledge type; a webpage's title is its normalized URL and a Q&A item's title is its question. Returns ``409 Conflict`` if the title is already in use, if an ``entire-site`` webpage overlaps an existing one, or if the company has reached its knowledge item limit. The resource is fetchable immediately; clients can poll its ``status`` until indexing completes. For files, use ``POST /agent-knowledge-files``.",
-            scopes=("agents:write",),
-            rate_limits=("Burst: 3/s", "Steady: 60/m"),
-        ),
-    )
-
-    @requires_dict_responses_for_sparse_fields
     def create_agent_knowledge_file(
         self,
         *,
@@ -322,8 +249,8 @@ class CustomerAgent(Generic[_D]):
                 description="Folder to create the item in. Omit to create it at the top level."
             ),
         ] = None,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
@@ -337,9 +264,9 @@ class CustomerAgent(Generic[_D]):
         """
         path = "/api/agent-knowledge-files"
         params: dict[str, Any] = {}
-        if fields_agent_knowledge is not None:
-            params["fields[agent-knowledge]"] = ",".join(
-                str(_x) for _x in fields_agent_knowledge
+        if fields_agent_knowledge_item is not None:
+            params["fields[agent-knowledge-item]"] = ",".join(
+                str(_x) for _x in fields_agent_knowledge_item
             )
         form_data: dict[str, Any] = {}
         form_files: dict[str, Any] = {}
@@ -378,6 +305,79 @@ class CustomerAgent(Generic[_D]):
             path="/api/agent-knowledge-files",
             summary="Create Agent Knowledge File",
             description="Uploads a file (PDF, DOCX, TXT, etc.) and indexes its contents as Agent Knowledge with ``source_type: file``.\n\nReturns the new Agent Knowledge resource immediately; clients can poll its ``status`` until indexing completes.",
+            scopes=("agents:write",),
+            rate_limits=("Burst: 3/s", "Steady: 60/m"),
+        ),
+    )
+
+    @requires_dict_responses_for_sparse_fields
+    def create_agent_knowledge_item(
+        self,
+        body: AgentKnowledgeCreateRequestRequestDataWrapper
+        | dict[str, Any]
+        | None = None,
+        *,
+        attributes: CreateAgentKnowledgeItemAttributes
+        | AgentKnowledgeCreateRequestRequest
+        | None = None,
+        relationships: CreateAgentKnowledgeItemRelationships | None = None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
+            Field(description="Return only a subset of fields in the response."),
+        ] = None,
+        request_options: RequestOptions | None = None,
+    ) -> AgentKnowledgeResponseDataWrapper | _D | None:
+        """Create Agent Knowledge Item.
+
+        Adds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.
+
+        Scopes: `agents:write`.
+        Rate limit: Burst: 3/s · Steady: 60/m.
+
+        Pass the request body as `attributes=` and `relationships=`, and the SDK
+        builds the JSON:API document; or pass the whole document as `body=`.
+        """
+        path = "/api/agent-knowledge-items"
+        params: dict[str, Any] = {}
+        if fields_agent_knowledge_item is not None:
+            params["fields[agent-knowledge-item]"] = ",".join(
+                str(_x) for _x in fields_agent_knowledge_item
+            )
+        payload = _build_body(
+            AgentKnowledgeCreateRequestRequestDataWrapper,
+            body,
+            resource_type="agent-knowledge-item",
+            attributes=attributes,
+            relationships=relationships,
+            relationship_spec={"parent": ("parent", "agent-knowledge-item", False)},
+            required=True,
+        )
+        raw = self._t.request(
+            "POST",
+            path,
+            params=params or None,
+            json=payload,
+            revision=_BETA_REVISION,
+            options=request_options,
+        )
+        return cast(
+            "AgentKnowledgeResponseDataWrapper | _D | None",
+            _to_response(
+                AgentKnowledgeResponseDataWrapper,
+                raw,
+                return_dict=self._return_dict,
+                nullable=True,
+            ),
+        )
+
+    setattr(
+        create_agent_knowledge_item,
+        "__metadata__",
+        EndpointMeta(
+            method="POST",
+            path="/api/agent-knowledge-items",
+            summary="Create Agent Knowledge Item",
+            description="Adds an Agent Knowledge item from a text snippet (``source.source_type: snippet``, requires ``title`` and ``content``), a single URL (``source.source_type: webpage``, requires ``url``), a Q&A pair (``source.source_type: qa``, requires ``question`` and ``answer``), or a folder (``source.source_type: folder``, requires ``title``). Set the ``parent`` relationship to create the item inside a folder.\n\nTitles are unique across every knowledge type; a webpage's title is its normalized URL and a Q&A item's title is its question. Returns ``409 Conflict`` if the title is already in use, if an ``entire-site`` webpage overlaps an existing one, or if the company has reached its knowledge item limit. The resource is fetchable immediately; clients can poll its ``status`` until indexing completes. For files, use ``POST /agent-knowledge-files``.",
             scopes=("agents:write",),
             rate_limits=("Burst: 3/s", "Steady: 60/m"),
         ),
@@ -885,32 +885,32 @@ class CustomerAgent(Generic[_D]):
         ),
     )
 
-    def delete_agent_knowledge(
+    def delete_agent_knowledge_item(
         self,
         id: str,
         *,
         request_options: RequestOptions | None = None,
     ) -> None:
-        """Delete Agent Knowledge.
+        """Delete Agent Knowledge Item.
 
         Permanently removes the Agent Knowledge item and its indexed content.
 
         Scopes: `agents:write`.
         Rate limit: Burst: 3/s · Steady: 60/m.
         """
-        path = f"/api/agent-knowledge/{_path_segment(id)}"
+        path = f"/api/agent-knowledge-items/{_path_segment(id)}"
         self._t.request(
             "DELETE", path, revision=_BETA_REVISION, options=request_options
         )
         return None
 
     setattr(
-        delete_agent_knowledge,
+        delete_agent_knowledge_item,
         "__metadata__",
         EndpointMeta(
             method="DELETE",
-            path="/api/agent-knowledge/{id}",
-            summary="Delete Agent Knowledge",
+            path="/api/agent-knowledge-items/{id}",
+            summary="Delete Agent Knowledge Item",
             description="Permanently removes the Agent Knowledge item and its indexed content.\n\nThe agent will stop retrieving from it on the next turn. Conversations that previously cited this item remain unchanged.",
             scopes=("agents:write",),
             rate_limits=("Burst: 3/s", "Steady: 60/m"),
@@ -1253,28 +1253,28 @@ class CustomerAgent(Generic[_D]):
     )
 
     @requires_dict_responses_for_sparse_fields
-    def get_agent_knowledge(
+    def get_agent_knowledge_item(
         self,
         id: str,
         *,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
     ) -> AgentKnowledgeResponseDataWrapper | _D:
-        """Get Agent Knowledge.
+        """Get Agent Knowledge Item.
 
         Returns one Agent Knowledge resource by id.
 
         Scopes: `agents:read`.
         Rate limit: Burst: 10/s · Steady: 150/m.
         """
-        path = f"/api/agent-knowledge/{_path_segment(id)}"
+        path = f"/api/agent-knowledge-items/{_path_segment(id)}"
         params: dict[str, Any] = {}
-        if fields_agent_knowledge is not None:
-            params["fields[agent-knowledge]"] = ",".join(
-                str(_x) for _x in fields_agent_knowledge
+        if fields_agent_knowledge_item is not None:
+            params["fields[agent-knowledge-item]"] = ",".join(
+                str(_x) for _x in fields_agent_knowledge_item
             )
         raw = self._t.request(
             "GET",
@@ -1294,12 +1294,12 @@ class CustomerAgent(Generic[_D]):
         )
 
     setattr(
-        get_agent_knowledge,
+        get_agent_knowledge_item,
         "__metadata__",
         EndpointMeta(
             method="GET",
-            path="/api/agent-knowledge/{id}",
-            summary="Get Agent Knowledge",
+            path="/api/agent-knowledge-items/{id}",
+            summary="Get Agent Knowledge Item",
             description="Returns one Agent Knowledge resource by id.\n\nResources are fetchable immediately after creation, including while pending, indexing, failed, or rejected.",
             scopes=("agents:read",),
             rate_limits=("Burst: 10/s", "Steady: 150/m"),
@@ -1943,7 +1943,7 @@ class CustomerAgent(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `name`: `contains` (string) `tool_type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
+                description="Allowed field(s)/operator(s): `name`: `contains` (string) `details.type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
             ),
         ] = None,
         page_size: Annotated[
@@ -1996,7 +1996,7 @@ class CustomerAgent(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `name`: `contains` (string) `tool_type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
+                description="Allowed field(s)/operator(s): `name`: `contains` (string) `details.type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
             ),
         ] = None,
         page_size: Annotated[
@@ -2033,7 +2033,7 @@ class CustomerAgent(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `name`: `contains` (string) `tool_type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
+                description="Allowed field(s)/operator(s): `name`: `contains` (string) `details.type`: `equals` (allowed values: `'internal'`, `'custom'`) `created`: `equals`, `greater-or-equal`, `less-or-equal` (date-time) `updated`: `equals`, `greater-or-equal`, `less-or-equal` (date-time)"
             ),
         ] = None,
         page_size: Annotated[
@@ -2067,7 +2067,10 @@ class CustomerAgent(Generic[_D]):
             rate_limits=("Burst: 10/s", "Steady: 150/m"),
             filter_schema={
                 "name": {"operators": ["contains"]},
-                "tool_type": {"operators": ["equals"], "enum": ["internal", "custom"]},
+                "details.type": {
+                    "operators": ["equals"],
+                    "enum": ["internal", "custom"],
+                },
                 "created": {
                     "operators": ["equals", "greater-or-equal", "less-or-equal"],
                     "type": "datetime",
@@ -2876,14 +2879,14 @@ class CustomerAgent(Generic[_D]):
     def list_agent_knowledge(
         self,
         *,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
+                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source.source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
             ),
         ] = None,
         sort: Literal["-created", "-id"] | None = None,
@@ -2900,11 +2903,11 @@ class CustomerAgent(Generic[_D]):
         Scopes: `agents:read`.
         Rate limit: Burst: 10/s · Steady: 150/m.
         """
-        path = "/api/agent-knowledge"
+        path = "/api/agent-knowledge-items"
         params: dict[str, Any] = {}
-        if fields_agent_knowledge is not None:
-            params["fields[agent-knowledge]"] = ",".join(
-                str(_x) for _x in fields_agent_knowledge
+        if fields_agent_knowledge_item is not None:
+            params["fields[agent-knowledge-item]"] = ",".join(
+                str(_x) for _x in fields_agent_knowledge_item
             )
         if filter is not None:
             params["filter"] = _filter_value(filter)
@@ -2934,14 +2937,14 @@ class CustomerAgent(Generic[_D]):
     def iter_list_agent_knowledge(
         self,
         *,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
+                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source.source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
             ),
         ] = None,
         sort: Literal["-created", "-id"] | None = None,
@@ -2950,14 +2953,14 @@ class CustomerAgent(Generic[_D]):
         ] = None,
         request_options: RequestOptions | None = None,
     ) -> Iterator[AgentKnowledgeResponseDataListWrapper | _D]:
-        """Iterate every page of `/api/agent-knowledge`, calling `list_agent_knowledge`
+        """Iterate every page of `/api/agent-knowledge-items`, calling `list_agent_knowledge`
         with each page's cursor. Pages are typed models, or dicts with
         `dict_responses=True`.
         """
         cursor: str | None = None
         while True:
             page = self.list_agent_knowledge(
-                fields_agent_knowledge=fields_agent_knowledge,
+                fields_agent_knowledge_item=fields_agent_knowledge_item,
                 filter=filter,
                 sort=sort,
                 page_size=page_size,
@@ -2973,14 +2976,14 @@ class CustomerAgent(Generic[_D]):
     def iter_list_agent_knowledge_items(
         self,
         *,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
+                description="Allowed field(s)/operator(s): `parent.id`: `equals` (string) `source.source_type`: `any`, `equals` (allowed values: `'snippet'`, `'file'`, `'webpage'`, `'folder'`, `'qa'`) `created`: `greater-or-equal`, `less-than` (date-time) `updated`: `greater-or-equal`, `less-than` (date-time)"
             ),
         ] = None,
         sort: Literal["-created", "-id"] | None = None,
@@ -2989,13 +2992,13 @@ class CustomerAgent(Generic[_D]):
         ] = None,
         request_options: RequestOptions | None = None,
     ) -> Iterator[AgentKnowledgeResponseData | _D]:
-        """Iterate every resource of `/api/agent-knowledge`, across pages: the
+        """Iterate every resource of `/api/agent-knowledge-items`, across pages: the
         items of each page `iter_list_agent_knowledge` yields. With `inline_includes=True`
         each item carries its related resources; otherwise a page's
         `included` isn't reachable from here (use `iter_list_agent_knowledge`).
         """
         for page in self.iter_list_agent_knowledge(
-            fields_agent_knowledge=fields_agent_knowledge,
+            fields_agent_knowledge_item=fields_agent_knowledge_item,
             filter=filter,
             sort=sort,
             page_size=page_size,
@@ -3009,14 +3012,14 @@ class CustomerAgent(Generic[_D]):
         "__metadata__",
         EndpointMeta(
             method="GET",
-            path="/api/agent-knowledge",
+            path="/api/agent-knowledge-items",
             summary="List Agent Knowledge",
-            description="Returns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``parent.id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.",
+            description="Returns every Agent Knowledge item for the calling company, including items that are pending, indexing, indexed, failed, or rejected.\n\nReturns only top-level items by default. Filter by ``parent.id`` to instead list one folder's immediate contents (one level deep, not recursive). Also filters by ``source.source_type`` and by ``created`` and ``updated`` time windows.\n\nTo add a snippet, webpage, or Q&A pair, POST to this endpoint with the appropriate nested ``source.source_type``; upload files with the file upload endpoint.",
             scopes=("agents:read",),
             rate_limits=("Burst: 10/s", "Steady: 150/m"),
             filter_schema={
                 "parent.id": {"operators": ["equals"]},
-                "source_type": {
+                "source.source_type": {
                     "operators": ["equals"],
                     "enum": ["snippet", "file", "webpage", "folder", "qa"],
                 },
@@ -3030,6 +3033,10 @@ class CustomerAgent(Generic[_D]):
                 },
             },
         ),
+    )
+
+    get_agent_knowledge_items = _deprecated_alias(
+        "get_agent_knowledge_items", "list_agent_knowledge"
     )
 
     @requires_dict_responses_for_sparse_fields
@@ -3483,23 +3490,23 @@ class CustomerAgent(Generic[_D]):
     )
 
     @requires_dict_responses_for_sparse_fields
-    def update_agent_knowledge(
+    def update_agent_knowledge_item(
         self,
         id: str,
         body: AgentKnowledgeUpdateRequestRequestDataWrapper
         | dict[str, Any]
         | None = None,
         *,
-        attributes: UpdateAgentKnowledgeAttributes
+        attributes: UpdateAgentKnowledgeItemAttributes
         | AgentKnowledgeUpdateRequestRequest
         | None = None,
-        fields_agent_knowledge: Annotated[
-            list[_AgentKnowledgeFields] | None,
+        fields_agent_knowledge_item: Annotated[
+            list[_AgentKnowledgeItemFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
     ) -> AgentKnowledgeResponseDataWrapper | _D | None:
-        """Update Agent Knowledge.
+        """Update Agent Knowledge Item.
 
         Patches editable fields on an Agent Knowledge item.
 
@@ -3510,16 +3517,16 @@ class CustomerAgent(Generic[_D]):
         document; or pass the whole document as `body=`. `data.id` comes from the
         `id` argument.
         """
-        path = f"/api/agent-knowledge/{_path_segment(id)}"
+        path = f"/api/agent-knowledge-items/{_path_segment(id)}"
         params: dict[str, Any] = {}
-        if fields_agent_knowledge is not None:
-            params["fields[agent-knowledge]"] = ",".join(
-                str(_x) for _x in fields_agent_knowledge
+        if fields_agent_knowledge_item is not None:
+            params["fields[agent-knowledge-item]"] = ",".join(
+                str(_x) for _x in fields_agent_knowledge_item
             )
         payload = _build_body(
             AgentKnowledgeUpdateRequestRequestDataWrapper,
             body,
-            resource_type="agent-knowledge",
+            resource_type="agent-knowledge-item",
             path_id=id,
             attributes=attributes,
             required=True,
@@ -3543,12 +3550,12 @@ class CustomerAgent(Generic[_D]):
         )
 
     setattr(
-        update_agent_knowledge,
+        update_agent_knowledge_item,
         "__metadata__",
         EndpointMeta(
             method="PATCH",
-            path="/api/agent-knowledge/{id}",
-            summary="Update Agent Knowledge",
+            path="/api/agent-knowledge-items/{id}",
+            summary="Update Agent Knowledge Item",
             description="Patches editable fields on an Agent Knowledge item.\n\nFor snippets, update ``title`` and/or ``content``. For Q&A pairs, update ``question`` and/or ``answer``. Re-indexing on content or answer change is automatic.",
             scopes=("agents:write",),
             rate_limits=("Burst: 3/s", "Steady: 60/m"),

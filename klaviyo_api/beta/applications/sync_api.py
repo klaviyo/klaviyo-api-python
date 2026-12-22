@@ -242,7 +242,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         page_cursor: Annotated[str | None, Field(description="Page cursor")] = None,
@@ -293,7 +293,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         page_size: Annotated[
@@ -329,7 +329,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         page_size: Annotated[
@@ -368,7 +368,16 @@ class Applications(Generic[_D]):
                     "operators": ["greater-or-equal", "less-than"],
                     "type": "datetime",
                 },
-                "status_code": {"operators": ["equals"], "type": "int"},
+                "status_code": {
+                    "operators": [
+                        "equals",
+                        "greater-or-equal",
+                        "greater-than",
+                        "less-or-equal",
+                        "less-than",
+                    ],
+                    "type": "int",
+                },
                 "method": {"operators": ["equals"]},
                 "revisions.request": {"operators": ["equals"]},
                 "revisions.release": {"operators": ["equals"]},
@@ -416,7 +425,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -504,7 +513,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -572,7 +581,7 @@ class Applications(Generic[_D]):
         filter: Annotated[
             str | FilterBuilder | None,
             Field(
-                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
+                description="Allowed field(s)/operator(s): `created`: `greater-or-equal`, `less-than` (date-time) `status_code`: `any`, `equals`, `greater-or-equal`, `greater-than`, `less-or-equal`, `less-than` (integer) `method`: `any`, `equals` (string) `revisions.request`: `any`, `equals` (string) `revisions.release`: `any`, `equals` (string) `route`: `equals` (string) `path`: `contains` (string) `account.id`: `any`, `equals` (string)"
             ),
         ] = None,
         include: Annotated[
@@ -618,7 +627,16 @@ class Applications(Generic[_D]):
                     "operators": ["greater-or-equal", "less-than"],
                     "type": "datetime",
                 },
-                "status_code": {"operators": ["equals"], "type": "int"},
+                "status_code": {
+                    "operators": [
+                        "equals",
+                        "greater-or-equal",
+                        "greater-than",
+                        "less-or-equal",
+                        "less-than",
+                    ],
+                    "type": "int",
+                },
                 "method": {"operators": ["equals"]},
                 "revisions.request": {"operators": ["equals"]},
                 "revisions.release": {"operators": ["equals"]},
