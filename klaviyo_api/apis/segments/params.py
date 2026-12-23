@@ -73,13 +73,6 @@ class NumericOperatorNumericFilterParam(TypedDict, total=False):
     value: Required[int | float]
 
 
-class RelativeAnniversaryDateFilterParam(TypedDict, total=False):
-    type: Required[Literal["date"]]
-    operator: Required[Literal["anniversary-last", "anniversary-next"]]
-    unit: Required[Literal["day", "hour", "week"]]
-    quantity: Required[int]
-
-
 class AlltimeDateFilterParam(TypedDict, total=False):
     type: Required[Literal["date"]]
     operator: Required[Literal["alltime"]]
@@ -177,7 +170,6 @@ class SegmentsProfileMetricConditionParam(TypedDict, total=False):
         StaticDateFilterParam
         | StaticDateRangeFilterParam
         | RelativeDateOperatorBaseRelativeDateFilterParam
-        | RelativeAnniversaryDateFilterParam
         | RelativeDateRangeFilterParam
         | AlltimeDateFilterParam
         | AlltimeUntilNowDateFilterParam
@@ -193,6 +185,13 @@ class HasEmailMarketingParam(TypedDict, total=False):
 class DoubleOptinFilterParam(TypedDict, total=False):
     field: Required[Literal["is_double_opt_in"]]
     filter: Required[BooleanFilterParam]
+
+
+class RelativeAnniversaryDateFilterParam(TypedDict, total=False):
+    type: Required[Literal["date"]]
+    operator: Required[Literal["anniversary-last", "anniversary-next"]]
+    unit: Required[Literal["day", "hour", "week"]]
+    quantity: Required[int]
 
 
 class CalendarDateFilterParam(TypedDict, total=False):

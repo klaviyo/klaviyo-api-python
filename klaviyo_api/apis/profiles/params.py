@@ -143,11 +143,17 @@ class PushSubscriptionParametersParam(TypedDict, total=False):
     anonymous_id: str | None
 
 
+class DataSharingAndSellingSubscriptionParametersParam(TypedDict, total=False):
+    consent: Required[Literal["SUBSCRIBED"]]
+    consented_at: str | datetime | None
+
+
 class SubscriptionChannelsParam(TypedDict, total=False):
     email: EmailSubscriptionParametersParam | None
     sms: SMSSubscriptionParametersParam | None
     whatsapp: WhatsAppSubscriptionParametersParam | None
     push: PushSubscriptionParametersParam | None
+    data_sharing_and_selling: DataSharingAndSellingSubscriptionParametersParam | None
 
 
 class ProfileSubscriptionCreateQueryAttributesParam(TypedDict, total=False):
@@ -241,11 +247,16 @@ class PushUnsubscriptionParametersParam(TypedDict, total=False):
     tokens: Required[Sequence[PushTokenEntryParam]]
 
 
+class DataSharingAndSellingUnsubscriptionParametersParam(TypedDict, total=False):
+    consent: Required[Literal["UNSUBSCRIBED"]]
+
+
 class UnsubscriptionChannelsParam(TypedDict, total=False):
     email: EmailUnsubscriptionParametersParam | None
     sms: SMSUnsubscriptionParametersParam | None
     whatsapp: WhatsAppUnsubscriptionParametersParam | None
     push: PushUnsubscriptionParametersParam | None
+    data_sharing_and_selling: DataSharingAndSellingUnsubscriptionParametersParam | None
 
 
 class ProfileSubscriptionDeleteQueryAttributesParam(TypedDict, total=False):

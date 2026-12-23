@@ -143,6 +143,10 @@ class ApplicationFeature(KlaviyoModel):
     ]
 
 
+class ApplicationFeatureRequest(ApplicationFeature):
+    pass
+
+
 class ApplicationInstallResponse(KlaviyoModel):
     installed_at: Annotated[
         AwareDatetime,
@@ -207,35 +211,6 @@ class ApplicationUpdateRequestRequestStatus(StrEnum):
     unpublished = "unpublished"
 
 
-class ApplicationUpdateRequestRequest(KlaviyoModel):
-    model_config = ConfigDict(extra="forbid")
-    title: str | None = None
-    description: str | None = None
-    oauth_callback_urls: list[str] | None = None
-    scopes: list[str] | None = None
-    status: Annotated[
-        ApplicationUpdateRequestRequestStatus | None,
-        Field(
-            description="Listing lifecycle status. Public API may move DRAFT ↔ SUBMITTED_FOR_REVIEW and PUBLISHED → UNPUBLISHED only.",
-            title="ApplicationUpdateRequestRequestStatus",
-        ),
-    ] = None
-
-
-class ApplicationUpdateRequestRequestData(KlaviyoModel):
-    model_config = ConfigDict(extra="forbid")
-    type: Annotated[Literal["application"], Field(title="ApplicationResourceName")] = (
-        "application"
-    )
-    id: str | None = None
-    attributes: ApplicationUpdateRequestRequest
-
-
-class ApplicationUpdateRequestRequestDataWrapper(KlaviyoModel):
-    model_config = ConfigDict(extra="forbid")
-    data: ApplicationUpdateRequestRequestData
-
-
 class ArticleType(OpenStrEnum):
     """
     Article type.
@@ -250,6 +225,43 @@ class Article(KlaviyoModel):
         ArticleType,
         Field(
             description="Article type.", examples=["user_guide"], title="ArticleType"
+        ),
+    ]
+    title: Annotated[
+        str,
+        Field(description="Article title.", examples=["Getting started with 29 Next"]),
+    ]
+    link: Annotated[
+        str,
+        Field(
+            description="URL of the article.",
+            examples=["https://example.com/docs/getting-started"],
+        ),
+    ]
+    description: Annotated[
+        str | None,
+        Field(
+            description="Article description. Set on user-guide articles.",
+            examples=["Step-by-step setup walkthrough."],
+        ),
+    ] = None
+    image_url: Annotated[
+        str | None,
+        Field(
+            description="URL of the article's cover image. Set on case-study articles.",
+            examples=["https://static.klaviyo.com/applications/01HQXYZ/article1.png"],
+        ),
+    ] = None
+
+
+class ArticleRequest(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    type: Annotated[
+        ArticleType,
+        Field(
+            description="Article type.",
+            examples=["user_guide"],
+            title="ArticleRequestType",
         ),
     ]
     title: Annotated[
@@ -768,6 +780,116 @@ class ApplicationResponseIdOnlyData(KlaviyoModel):
 class ApplicationResponseIdOnlyDataWrapper(KlaviyoModel):
     data: ApplicationResponseIdOnlyData
     links: Links | None = None
+
+
+class ApplicationUpdateRequestRequest(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    title: str | None = None
+    description: str | None = None
+    oauth_callback_urls: list[str] | None = None
+    scopes: list[str] | None = None
+    status: Annotated[
+        ApplicationUpdateRequestRequestStatus | None,
+        Field(
+            description="Listing lifecycle status. Public API may move DRAFT ↔ SUBMITTED_FOR_REVIEW and PUBLISHED → UNPUBLISHED only.",
+            title="ApplicationUpdateRequestRequestStatus",
+        ),
+    ] = None
+    short_description: Annotated[
+        str | None,
+        Field(
+            description="One-line description of the application. It cannot be null or empty.",
+            examples=[
+                "DTC ecommerce platform designed for performance-obsessed brands."
+            ],
+        ),
+    ] = None
+    developed_by: Annotated[
+        str | None,
+        Field(
+            description="Display name of the developer that built the application. It cannot be null or empty.",
+            examples=["29 Next"],
+        ),
+    ] = None
+    features: Annotated[
+        list[ApplicationFeatureRequest] | None,
+        Field(
+            description="Highlighted features of the application. The list replaces every feature the application has. It cannot be null or empty.",
+            examples=[
+                [
+                    {
+                        "title": "Grow Your Email and SMS Lists",
+                        "short_description": "Automatically sync customers and their purchases to Klaviyo.",
+                    }
+                ]
+            ],
+        ),
+    ] = None
+    support_link: Annotated[
+        str | None,
+        Field(
+            description="How to contact the application's support team. Either an `https://` URL or a `mailto:` address. It cannot be null or empty.",
+            examples=["https://example.com/support"],
+        ),
+    ] = None
+    website_link: Annotated[
+        str | None,
+        Field(
+            description="URL of the developer's website. It cannot be null or empty.",
+            examples=["https://example.com"],
+        ),
+    ] = None
+    preferences_link: Annotated[
+        str | None,
+        Field(
+            description="URL where end users manage the installed application. It cannot be null or empty.",
+            examples=["https://example.com/manage"],
+        ),
+    ] = None
+    installation_link: Annotated[
+        str | None,
+        Field(
+            description="URL that begins the install flow for this application. It is returned as `install_url` when you read the application. It cannot be null or empty.",
+            examples=["https://accounts.example.com/oauth/marketing/klaviyo"],
+        ),
+    ] = None
+    privacy_policy_link: Annotated[
+        str | None,
+        Field(
+            description="URL of the application's privacy policy. It cannot be null or empty.",
+            examples=["https://example.com/privacy"],
+        ),
+    ] = None
+    articles: Annotated[
+        list[ArticleRequest] | None,
+        Field(
+            description="User guides and case studies attached to the application. The list replaces every article the application has. It cannot be null or empty. A user guide needs `description`. A case study needs `image_url`: the URL that reading the application returns for it, or the image's key.",
+            examples=[
+                [
+                    {
+                        "type": "user_guide",
+                        "title": "Getting started",
+                        "link": "https://example.com/docs/getting-started",
+                        "description": "Step-by-step setup walkthrough.",
+                    }
+                ]
+            ],
+        ),
+    ] = None
+
+
+class ApplicationUpdateRequestRequestData(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    type: Annotated[Literal["application"], Field(title="ApplicationResourceName")] = (
+        "application"
+    )
+    id: str | None = None
+    attributes: ApplicationUpdateRequestRequest
+
+
+class ApplicationUpdateRequestRequestDataWrapper(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    data: ApplicationUpdateRequestRequestData
 
 
 class ApplicationInstallResponseDocument(KlaviyoModel):

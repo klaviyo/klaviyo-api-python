@@ -133,6 +133,6 @@ class UpdateServiceTicketAttributes(TypedDict, total=False):
 
 UpdateServiceTicketRelationships = TypedDict(
     "UpdateServiceTicketRelationships",
-    {"service-team": "str", "assignee": "str"},
+    {"service-team": "str", "assignee": "str", "tags": "list[str] | tuple[str, ...]"},
     total=False,
 )

@@ -2307,6 +2307,7 @@ class Service(Generic[_D]):
             relationship_spec={
                 "service-team": ("service-team", "service-team", False),
                 "assignee": ("assignee", "user", False),
+                "tags": ("tags", "tag", True),
             },
             required=True,
         )

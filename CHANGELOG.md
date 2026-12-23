@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 NOTE: For more granular API-specific changes, please see our [API Changelog](https://developers.klaviyo.com/en/docs/changelog_)
 
+## [26.0.0b3] - revision 2026-10-15
+### Added
+
+- A `data_sharing_and_selling` field on subscription models:
+  - Events: `Subscriptions`
+  - Lists: `Subscriptions`
+  - Profiles: `Subscriptions`, `SubscriptionChannels` and `UnsubscriptionChannels`
+  - Segments: `Subscriptions`
+- Beta: `ApplicationUpdateRequestRequest` in `client.beta.Applications` has new fields: `articles`, `developed_by`, `features`, `installation_link`, `preferences_link`, `privacy_policy_link`, `short_description`, `support_link` and `website_link`.
+- Beta: Service tickets in `client.beta.Service` have a `tags` relationship. It is on `ServiceTicketResponseRelationships` and `ServiceTicketUpdateRequestRequestRelationships`.
+
+### Changed
+
+- **Breaking:** `timeframe_filter` on `SegmentsProfileMetricCondition` no longer accepts `RelativeAnniversaryDateFilter`.
+  - If you build a profile metric condition with a `RelativeAnniversaryDateFilter`, switch to one of the remaining types: `AlltimeDateFilter`, `AlltimeUntilNowDateFilter`, `RelativeDateOperatorBaseRelativeDateFilter`, `RelativeDateRangeFilter`, `StaticDateFilter` or `StaticDateRangeFilter`.
+  - If your code checks for `RelativeAnniversaryDateFilter` when it reads this field, remove that check.
+
 ## [26.0.0b2] - revision 2026-10-15
 ### Changed
 

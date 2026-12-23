@@ -5,7 +5,7 @@ with open("README.md", encoding="utf-8") as f:
 
 setup(
     name="klaviyo-api",
-    version="26.0.0b2",
+    version="26.0.0b3",
     description="Klaviyo Python SDK",
     long_description=long_description,
     long_description_content_type="text/markdown",
