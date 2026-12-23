@@ -74,6 +74,54 @@ class CollectionLinks(KlaviyoModel):
     next: str | None = None
 
 
+class DataSharingAndSellingConsent(KlaviyoModel):
+    consent: Annotated[
+        str,
+        Field(
+            description="The consent status for the channel.", examples=["SUBSCRIBED"]
+        ),
+    ]
+    consent_timestamp: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when consent was recorded or updated for the channel, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    last_updated: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when the channel was last modified, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    created_timestamp: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when the channel was created, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    metadata: Annotated[
+        dict[str, Any] | None,
+        Field(
+            description="Channel-specific metadata containing additional information about the permission.",
+            title="DataSharingAndSellingConsentMetadata",
+        ),
+    ] = None
+    can_receive: Annotated[
+        bool,
+        Field(description="Whether the profile can receive messages on this channel."),
+    ]
+    valid_until: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="Optional expiration date for the permission, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2024-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+
+
 class DiscountAffinityPredictiveAnalyticsPredictedRank(OpenStrEnum):
     """
     How often this profile has purchased with a discount or offer, relative to others in the account. One of Deal seeker, Mixed buyer, Full-price buyer, or Unknown (not enough history to estimate)
@@ -1602,6 +1650,10 @@ class Subscriptions(KlaviyoModel):
     ] = None
     whatsapp: Annotated[
         WhatsappChannel | None, Field(description="The whatsapp channel subscription.")
+    ] = None
+    data_sharing_and_selling: Annotated[
+        DataSharingAndSellingConsent | None,
+        Field(description="The profile's data sharing and selling consent."),
     ] = None
 
 

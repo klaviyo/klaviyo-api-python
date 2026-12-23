@@ -860,6 +860,10 @@ class ServiceWeeklyHoursRequest(KlaviyoModel):
     ] = []
 
 
+class TagResourceName(RootModel[Literal["tag"]]):
+    root: Annotated[Literal["tag"], Field(title="TagResourceName")]
+
+
 class UserResourceName(RootModel[Literal["user"]]):
     root: Annotated[Literal["user"], Field(title="UserResourceName")]
 
@@ -1404,6 +1408,15 @@ class ServiceTicketResponseRelationshipsAssignee(
     pass
 
 
+class TagResourceIdentifier(KlaviyoModel):
+    type: Annotated[Literal["tag"], Field(title="TagResourceName")] = "tag"
+    id: str
+
+
+class ServiceTicketResponseRelationshipsTags(KlaviyoModel):
+    data: list[TagResourceIdentifier] | None = None
+
+
 class ServiceTicketResponseRelationships(KlaviyoModel):
     service_team: Annotated[
         ServiceTicketResponseRelationshipsServiceTeam | None,
@@ -1426,6 +1439,10 @@ class ServiceTicketResponseRelationships(KlaviyoModel):
             title="ServiceTicketResponseRelationshipsServiceTicketCsatResponse",
         ),
     ] = None
+    tags: Annotated[
+        ServiceTicketResponseRelationshipsTags,
+        Field(title="ServiceTicketResponseRelationshipsTags"),
+    ]
 
 
 class ServiceTicketResponseData(KlaviyoModel):
@@ -1441,9 +1458,9 @@ class ServiceTicketResponseData(KlaviyoModel):
     ]
     attributes: ServiceTicketResponse
     relationships: Annotated[
-        ServiceTicketResponseRelationships | None,
+        ServiceTicketResponseRelationships,
         Field(title="ServiceTicketResponseRelationships"),
-    ] = None
+    ]
     links: Links
 
 
@@ -1476,6 +1493,11 @@ class ServiceTicketUpdateRequestRequestRelationshipsAssignee(
     pass
 
 
+class ServiceTicketUpdateRequestRequestRelationshipsTags(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    data: list[TagResourceIdentifier]
+
+
 class ServiceTicketUpdateRequestRequestRelationships(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     service_team: Annotated[
@@ -1488,6 +1510,10 @@ class ServiceTicketUpdateRequestRequestRelationships(KlaviyoModel):
     assignee: Annotated[
         ServiceTicketUpdateRequestRequestRelationshipsAssignee | None,
         Field(title="ServiceTicketUpdateRequestRequestRelationshipsAssignee"),
+    ] = None
+    tags: Annotated[
+        ServiceTicketUpdateRequestRequestRelationshipsTags | None,
+        Field(title="ServiceTicketUpdateRequestRequestRelationshipsTags"),
     ] = None
 
 

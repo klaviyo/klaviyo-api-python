@@ -2170,9 +2170,10 @@ class RelationshipLinks(KlaviyoModel):
 
 class RelativeAnniversaryDateFilterOperator(OpenStrEnum):
     """
-    Operators for relative date filters.
+    Operators for relative anniversary date filters.
 
-    e.g. "anniversary in the last 10 days"
+    e.g. "anniversary in the last 10 days". For date property filters
+        only, not for metric or list/segment membership timeframes.
     """
 
     anniversary_last = "anniversary-last"
@@ -2184,7 +2185,7 @@ class RelativeAnniversaryDateFilter(KlaviyoModel):
     operator: Annotated[
         RelativeAnniversaryDateFilterOperator,
         Field(
-            description='Operators for relative date filters.\n\ne.g. "anniversary in the last 10 days"',
+            description='Operators for relative anniversary date filters.\n\ne.g. "anniversary in the last 10 days". For date property filters\n    only, not for metric or list/segment membership timeframes.',
             title="RelativeAnniversaryDateFilterOperator",
         ),
     ]

@@ -189,6 +189,54 @@ class ConstantContactIntegrationMethodFilter(KlaviyoModel):
     filter: ConstantContactIntegrationFilter
 
 
+class DataSharingAndSellingConsent(KlaviyoModel):
+    consent: Annotated[
+        str,
+        Field(
+            description="The consent status for the channel.", examples=["SUBSCRIBED"]
+        ),
+    ]
+    consent_timestamp: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when consent was recorded or updated for the channel, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    last_updated: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when the channel was last modified, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    created_timestamp: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="The timestamp when the channel was created, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2023-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+    metadata: Annotated[
+        dict[str, Any] | None,
+        Field(
+            description="Channel-specific metadata containing additional information about the permission.",
+            title="DataSharingAndSellingConsentMetadata",
+        ),
+    ] = None
+    can_receive: Annotated[
+        bool,
+        Field(description="Whether the profile can receive messages on this channel."),
+    ]
+    valid_until: Annotated[
+        AwareDatetime | None,
+        Field(
+            description="Optional expiration date for the permission, in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.mmmmmm).",
+            examples=["2024-02-21T20:07:38+00:00"],
+        ),
+    ] = None
+
+
 class DataWarehouseImportMethodFilter(KlaviyoModel):
     field: Annotated[
         Literal["method"], Field(title="DataWarehouseImportMethodFilterField")
@@ -1162,9 +1210,10 @@ class RelationshipLinks(KlaviyoModel):
 
 class RelativeAnniversaryDateFilterOperator(OpenStrEnum):
     """
-    Operators for relative date filters.
+    Operators for relative anniversary date filters.
 
-    e.g. "anniversary in the last 10 days"
+    e.g. "anniversary in the last 10 days". For date property filters
+        only, not for metric or list/segment membership timeframes.
     """
 
     anniversary_last = "anniversary-last"
@@ -1186,7 +1235,7 @@ class RelativeAnniversaryDateFilter(KlaviyoModel):
     operator: Annotated[
         RelativeAnniversaryDateFilterOperator,
         Field(
-            description='Operators for relative date filters.\n\ne.g. "anniversary in the last 10 days"',
+            description='Operators for relative anniversary date filters.\n\ne.g. "anniversary in the last 10 days". For date property filters\n    only, not for metric or list/segment membership timeframes.',
             title="RelativeAnniversaryDateFilterOperator",
         ),
     ]
@@ -2720,7 +2769,6 @@ class SegmentsProfileMetricCondition(KlaviyoModel):
         StaticDateFilter
         | StaticDateRangeFilter
         | RelativeDateOperatorBaseRelativeDateFilter
-        | RelativeAnniversaryDateFilter
         | RelativeDateRangeFilter
         | AlltimeDateFilter
         | AlltimeUntilNowDateFilter
@@ -2936,6 +2984,10 @@ class Subscriptions(KlaviyoModel):
     ] = None
     whatsapp: Annotated[
         WhatsappChannel | None, Field(description="The whatsapp channel subscription.")
+    ] = None
+    data_sharing_and_selling: Annotated[
+        DataSharingAndSellingConsent | None,
+        Field(description="The profile's data sharing and selling consent."),
     ] = None
 
 
