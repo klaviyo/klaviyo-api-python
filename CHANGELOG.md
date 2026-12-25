@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 NOTE: For more granular API-specific changes, please see our [API Changelog](https://developers.klaviyo.com/en/docs/changelog_)
 
+## [26.0.0b4] - revision 2026-10-15
+### Added
+
+- Beta: Service ticket bulk import in `client.beta.Service` supports attachments.
+  - `ServiceTicketImportMessageRequest` has a new `attachments` field.
+  - `ServiceTicketBulkImportJobResponse` has new `failed_attachments` and `pending_attachment_count` fields.
+
 ## [26.0.0b3] - revision 2026-10-15
 ### Added
 
