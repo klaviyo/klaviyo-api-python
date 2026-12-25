@@ -18,6 +18,10 @@ class CustomerRequestParam(TypedDict, total=False):
     phone_number: str | None
 
 
+class ServiceTicketImportAttachmentRequestParam(TypedDict, total=False):
+    url: Required[str]
+
+
 class ServiceTicketImportMessageRequestParam(TypedDict, total=False):
     external_id: Required[str]
     author_type: Required[Literal["customer", "human-agent"]]
@@ -25,6 +29,7 @@ class ServiceTicketImportMessageRequestParam(TypedDict, total=False):
     content: Required[str]
     created_at: Required[str | datetime]
     subject: str | None
+    attachments: Sequence[ServiceTicketImportAttachmentRequestParam]
 
 
 class ServiceTicketImportNoteRequestParam(TypedDict, total=False):
