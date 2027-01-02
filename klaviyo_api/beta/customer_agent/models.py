@@ -1149,14 +1149,28 @@ class CustomerAgentToneOfVoiceUpdateRequest(KlaviyoModel):
     ] = None
 
 
-class CustomerAgentUpdateRequestRequest(KlaviyoModel):
+class CustomerAgentUpdateRequest20260415Request(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     name: Annotated[str | None, Field(description="The name of the AI agent.")] = None
     tone_of_voice: Annotated[
         CustomerAgentToneOfVoiceUpdateRequest | None,
         Field(
             description="Patchable tone-of-voice settings for the Customer Agent resource.",
-            title="CustomerAgentUpdateRequestRequestToneOfVoice",
+            title="CustomerAgentUpdateRequest20260415RequestToneOfVoice",
+        ),
+    ] = None
+    handoff: Annotated[
+        CustomerAgentHandoffUpdateRequest | None,
+        Field(
+            description="Patchable default handoff configuration. Fields you omit are left unchanged.",
+            title="CustomerAgentUpdateRequest20260415RequestHandoff",
+        ),
+    ] = None
+    channels: Annotated[
+        CustomerAgentChannelsUpdateRequest | None,
+        Field(
+            description="Patchable channel state. Channels you omit are left unchanged.",
+            title="CustomerAgentUpdateRequest20260415RequestChannels",
         ),
     ] = None
     escalation_rules: Annotated[
@@ -1171,23 +1185,9 @@ class CustomerAgentUpdateRequestRequest(KlaviyoModel):
             description="Communication styles the agent applies on every turn. When provided, the supplied array replaces the existing list; omit to leave the existing list unchanged."
         ),
     ] = None
-    handoff: Annotated[
-        CustomerAgentHandoffUpdateRequest | None,
-        Field(
-            description="Patchable default handoff configuration. Fields you omit are left unchanged.",
-            title="CustomerAgentUpdateRequestRequestHandoff",
-        ),
-    ] = None
-    channels: Annotated[
-        CustomerAgentChannelsUpdateRequest | None,
-        Field(
-            description="Patchable channel state. Channels you omit are left unchanged.",
-            title="CustomerAgentUpdateRequestRequestChannels",
-        ),
-    ] = None
 
 
-class CustomerAgentUpdateRequestRequestData(KlaviyoModel):
+class CustomerAgentUpdateRequest20260415RequestData(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     type: Annotated[
         Literal["customer-agent"], Field(title="CustomerAgentResourceName")
@@ -1199,12 +1199,12 @@ class CustomerAgentUpdateRequestRequestData(KlaviyoModel):
             examples=["AbC123"],
         ),
     ] = None
-    attributes: CustomerAgentUpdateRequestRequest
+    attributes: CustomerAgentUpdateRequest20260415Request
 
 
-class CustomerAgentUpdateRequestRequestDataWrapper(KlaviyoModel):
+class CustomerAgentUpdateRequest20260415RequestDataWrapper(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
-    data: CustomerAgentUpdateRequestRequestData
+    data: CustomerAgentUpdateRequest20260415RequestData
 
 
 class CustomerRequest(Customer):
@@ -2579,13 +2579,27 @@ class CustomerAgentCreateRequestRequestDataWrapper(KlaviyoModel):
     data: CustomerAgentCreateRequestRequestData
 
 
-class CustomerAgentResponse(KlaviyoModel):
+class CustomerAgentResponse20260415(KlaviyoModel):
     name: Annotated[str | None, Field(description="The name of the AI agent.")] = None
     tone_of_voice: Annotated[
         CustomerAgentToneOfVoice,
         Field(
             description="Tone-of-voice settings for the Customer Agent resource.",
-            title="CustomerAgentResponseToneOfVoice",
+            title="CustomerAgentResponse20260415ToneOfVoice",
+        ),
+    ]
+    handoff: Annotated[
+        CustomerAgentHandoff,
+        Field(
+            description="The account-wide default handoff configuration, which every channel inherits.",
+            title="CustomerAgentResponse20260415Handoff",
+        ),
+    ]
+    channels: Annotated[
+        CustomerAgentChannels,
+        Field(
+            description="Whether each channel is on, and what stops it from being turned on.",
+            title="CustomerAgentResponse20260415Channels",
         ),
     ]
     escalation_rules: Annotated[
@@ -2600,20 +2614,31 @@ class CustomerAgentResponse(KlaviyoModel):
             description="Communication styles the agent applies on every turn, such as opening conventions, formatting preferences, and word choices to avoid. Each style is individually enabled or disabled."
         ),
     ]
-    handoff: Annotated[
-        CustomerAgentHandoff,
+
+
+class CustomerAgentResponse20260415Data(KlaviyoModel):
+    type: Annotated[
+        Literal["customer-agent"], Field(title="CustomerAgentResourceName")
+    ] = "customer-agent"
+    id: Annotated[
+        str,
         Field(
-            description="The account-wide default handoff configuration, which every channel inherits.",
-            title="CustomerAgentResponseHandoff",
+            description="Customer Agent resource id. This is the account's ID.",
+            examples=["AbC123"],
         ),
     ]
-    channels: Annotated[
-        CustomerAgentChannels,
-        Field(
-            description="Whether each channel is on, and what stops it from being turned on.",
-            title="CustomerAgentResponseChannels",
-        ),
-    ]
+    attributes: CustomerAgentResponse20260415
+    links: Links
+
+
+class CustomerAgentResponse20260415DataListWrapper(KlaviyoModel):
+    data: list[CustomerAgentResponse20260415Data]
+    links: CollectionLinks | None = None
+
+
+class CustomerAgentResponse20260415DataWrapper(KlaviyoModel):
+    data: CustomerAgentResponse20260415Data
+    links: Links | None = None
 
 
 class CustomerAgentResponseCreateRequestRequest(KlaviyoModel):
@@ -2677,31 +2702,6 @@ class CustomerAgentResponseCreateResponseRelationships(KlaviyoModel):
             title="CustomerAgentResponseCreateResponseRelationshipsServiceTicket",
         ),
     ] = None
-
-
-class CustomerAgentResponseData(KlaviyoModel):
-    type: Annotated[
-        Literal["customer-agent"], Field(title="CustomerAgentResourceName")
-    ] = "customer-agent"
-    id: Annotated[
-        str,
-        Field(
-            description="Customer Agent resource id. This is the account's ID.",
-            examples=["AbC123"],
-        ),
-    ]
-    attributes: CustomerAgentResponse
-    links: Links
-
-
-class CustomerAgentResponseDataListWrapper(KlaviyoModel):
-    data: list[CustomerAgentResponseData]
-    links: CollectionLinks | None = None
-
-
-class CustomerAgentResponseDataWrapper(KlaviyoModel):
-    data: CustomerAgentResponseData
-    links: Links | None = None
 
 
 class CustomerAgentResponseDiscountsCouponsEvent(KlaviyoModel):

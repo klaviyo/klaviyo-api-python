@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from .custom_objects import AsyncCustomObjects, CustomObjects
     from .customer_agent import AsyncCustomerAgent, CustomerAgent
     from .events import AsyncEvents, Events
+    from .experiments import AsyncExperiments, Experiments
     from .forms import AsyncForms, Forms
     from .images import AsyncImages, Images
     from .location_hub import AsyncLocationHub, LocationHub
@@ -47,6 +48,8 @@ _MODULES = {
     "CustomerAgent": "customer_agent",
     "AsyncEvents": "events",
     "Events": "events",
+    "AsyncExperiments": "experiments",
+    "Experiments": "experiments",
     "AsyncForms": "forms",
     "Forms": "forms",
     "AsyncImages": "images",
@@ -96,6 +99,8 @@ __all__ = [
     "CustomerAgent",
     "AsyncEvents",
     "Events",
+    "AsyncExperiments",
+    "Experiments",
     "AsyncForms",
     "Forms",
     "AsyncImages",

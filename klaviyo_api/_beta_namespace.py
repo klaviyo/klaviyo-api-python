@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     from .beta.customer_agent import CustomerAgent as BetaCustomerAgent
     from .beta.events import AsyncEvents as BetaAsyncEvents
     from .beta.events import Events as BetaEvents
+    from .beta.experiments import AsyncExperiments as BetaAsyncExperiments
+    from .beta.experiments import Experiments as BetaExperiments
     from .beta.forms import AsyncForms as BetaAsyncForms
     from .beta.forms import Forms as BetaForms
     from .beta.images import AsyncImages as BetaAsyncImages
@@ -59,6 +61,7 @@ class _AsyncBetaNamespace(Generic[_D]):
         self._custom_objects: BetaAsyncCustomObjects[_D] | None = None
         self._customer_agent: BetaAsyncCustomerAgent[_D] | None = None
         self._events: BetaAsyncEvents[_D] | None = None
+        self._experiments: BetaAsyncExperiments[_D] | None = None
         self._forms: BetaAsyncForms[_D] | None = None
         self._images: BetaAsyncImages[_D] | None = None
         self._location_hub: BetaAsyncLocationHub[_D] | None = None
@@ -159,6 +162,19 @@ class _AsyncBetaNamespace(Generic[_D]):
 
             self._events = _Cls(self._transport, return_dict=self._return_dict)
         return self._events
+
+    @property
+    def Experiments(self) -> BetaAsyncExperiments[_D]:
+        if self._experiments is None:
+            warnings.warn(
+                "client.beta.Experiments is a BETA Klaviyo API (revision suffix `.pre`). Beta endpoints may change shape or disappear without the standard deprecation window. See https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy#beta-revisions",
+                KlaviyoBetaWarning,
+                stacklevel=2,
+            )
+            from .beta.experiments import AsyncExperiments as _Cls
+
+            self._experiments = _Cls(self._transport, return_dict=self._return_dict)
+        return self._experiments
 
     @property
     def Forms(self) -> BetaAsyncForms[_D]:
@@ -293,6 +309,7 @@ class _BetaNamespace(Generic[_D]):
         self._custom_objects: BetaCustomObjects[_D] | None = None
         self._customer_agent: BetaCustomerAgent[_D] | None = None
         self._events: BetaEvents[_D] | None = None
+        self._experiments: BetaExperiments[_D] | None = None
         self._forms: BetaForms[_D] | None = None
         self._images: BetaImages[_D] | None = None
         self._location_hub: BetaLocationHub[_D] | None = None
@@ -393,6 +410,19 @@ class _BetaNamespace(Generic[_D]):
 
             self._events = _Cls(self._transport, return_dict=self._return_dict)
         return self._events
+
+    @property
+    def Experiments(self) -> BetaExperiments[_D]:
+        if self._experiments is None:
+            warnings.warn(
+                "client.beta.Experiments is a BETA Klaviyo API (revision suffix `.pre`). Beta endpoints may change shape or disappear without the standard deprecation window. See https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy#beta-revisions",
+                KlaviyoBetaWarning,
+                stacklevel=2,
+            )
+            from .beta.experiments import Experiments as _Cls
+
+            self._experiments = _Cls(self._transport, return_dict=self._return_dict)
+        return self._experiments
 
     @property
     def Forms(self) -> BetaForms[_D]:

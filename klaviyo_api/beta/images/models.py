@@ -23,6 +23,12 @@ class AgentHints(KlaviyoModel):
     ] = None
 
 
+class CollectionLinks(KlaviyoModel):
+    self: str
+    prev: str | None = None
+    next: str | None = None
+
+
 class ImageCreateFromUploadQueryAttributes(KlaviyoModel):
     model_config = ConfigDict(extra="forbid")
     name: Annotated[
@@ -44,17 +50,21 @@ class ImageCreateFromUploadQueryAttributes(KlaviyoModel):
     ] = False
 
 
-class Links(KlaviyoModel):
-    self: str
-
-
-class PostImageResponseAttributes(KlaviyoModel):
+class MediaImageResponseAttributes(KlaviyoModel):
     name: str
     image_url: str
     format: str
     size: int
     hidden: bool
     updated_at: Annotated[AwareDatetime, Field(examples=["2022-11-08T00:00:00+00:00"])]
+
+
+class Links(KlaviyoModel):
+    self: str
+
+
+class PostImageResponseAttributes(MediaImageResponseAttributes):
+    pass
 
 
 class PostImageResponseData(KlaviyoModel):
@@ -106,9 +116,29 @@ class ImageCreateFromUploadQueryResource(KlaviyoModel):
     ] = None
 
 
+class MediaImageResponseResource(KlaviyoModel):
+    type: Annotated[Literal["image"], Field(title="ImageEnum")] = "image"
+    id: Annotated[
+        str,
+        Field(
+            description="The ID of the image", examples=["01JD0000000000000000000000"]
+        ),
+    ]
+    attributes: Annotated[
+        MediaImageResponseAttributes, Field(title="MediaImageResponseAttributes")
+    ]
+    links: Links
+
+
 class PostImageResponse(KlaviyoModel):
     data: Annotated[PostImageResponseData, Field(title="PostImageResponseData")]
     links: Links | None = None
+    meta: ResponseMeta | None = None
+
+
+class GetMediaImageResponseCollection(KlaviyoModel):
+    data: list[MediaImageResponseResource]
+    links: CollectionLinks | None = None
     meta: ResponseMeta | None = None
 
 
