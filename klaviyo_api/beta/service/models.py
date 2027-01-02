@@ -418,6 +418,52 @@ class ServiceTicketCreateRequestRequestRelationships(KlaviyoModel):
     ] = None
 
 
+class ServiceTicketImportAttachmentRequest(KlaviyoModel):
+    model_config = ConfigDict(extra="forbid")
+    url: Annotated[
+        str,
+        Field(
+            description="An `https://` URL to download the file from. It must work without signing in, and stay valid until the job has downloaded it.",
+            examples=["https://www.example.com/receipt.pdf"],
+        ),
+    ]
+
+
+class ServiceTicketImportFailedAttachmentReason(OpenStrEnum):
+    """
+    `download-failed` when the URL couldn't be downloaded, `too-large`, `unsupported-type`, or `error`.
+    """
+
+    download_failed = "download-failed"
+    too_large = "too-large"
+    unsupported_type = "unsupported-type"
+    error = "error"
+
+
+class ServiceTicketImportFailedAttachment(KlaviyoModel):
+    ticket_external_id: Annotated[
+        str, Field(description="The ticket's `external_id`.", examples=["48213"])
+    ]
+    message_external_id: Annotated[
+        str, Field(description="The message's `external_id`.", examples=["48213-1"])
+    ]
+    url: Annotated[
+        str,
+        Field(
+            description="The file's URL.",
+            examples=["https://www.example.com/receipt.pdf"],
+        ),
+    ]
+    reason: Annotated[
+        ServiceTicketImportFailedAttachmentReason,
+        Field(
+            description="`download-failed` when the URL couldn't be downloaded, `too-large`, `unsupported-type`, or `error`.",
+            examples=["download-failed"],
+            title="ServiceTicketImportFailedAttachmentReason",
+        ),
+    ]
+
+
 class ServiceTicketImportMessageRequestAuthorType(StrEnum):
     """
     `customer` for the customer, `human-agent` for a member of your team.
@@ -468,6 +514,13 @@ class ServiceTicketImportMessageRequest(KlaviyoModel):
             examples=["Order #1004"],
         ),
     ] = None
+    attachments: Annotated[
+        list[ServiceTicketImportAttachmentRequest],
+        Field(
+            description="Files on the message, up to 10. A file that can't be stored doesn't stop its ticket from being imported. Importing the ticket again retries files that couldn't be downloaded.",
+            validate_default=True,
+        ),
+    ] = []
 
 
 class ServiceTicketImportNoteRequest(KlaviyoModel):
@@ -1268,6 +1321,19 @@ class ServiceTicketBulkImportJobResponse(KlaviyoModel):
         list[str] | None,
         Field(
             description="Team member emails that aren't Klaviyo users. Their messages are kept."
+        ),
+    ] = []
+    pending_attachment_count: Annotated[
+        int | None,
+        Field(
+            description="Number of files still being downloaded or scanned. This can be above zero after `status` is `complete`."
+        ),
+    ] = 0
+    failed_attachments: Annotated[
+        list[ServiceTicketImportFailedAttachment] | None,
+        Field(
+            description="Files that weren't stored, and why. Their tickets are kept.",
+            validate_default=True,
         ),
     ] = []
 

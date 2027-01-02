@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 NOTE: For more granular API-specific changes, please see our [API Changelog](https://developers.klaviyo.com/en/docs/changelog_)
 
+## [26.0.0b4] - revision 2026-10-15
+### Added
+
+- Beta: A new `client.beta.Experiments` resource with these methods:
+  - `get_experiment()`
+  - `get_experiments()`
+  - `iter_experiments()` iterates every page of `get_experiments()`.
+  - `iter_experiments_items()` iterates every experiment across pages.
+- Beta: `client.beta.Images` can list images:
+  - `get_images()`
+  - `iter_images()` iterates every page of `get_images()`.
+  - `iter_images_items()` iterates every image across pages.
+- Beta: Service ticket imports in `client.beta.Service` support attachments:
+  - `ServiceTicketImportMessageRequest` has an `attachments` field.
+  - `ServiceTicketBulkImportJobResponse` has `failed_attachments` and `pending_attachment_count` fields.
+
+### Changed
+
+- **Breaking (beta):** The customer agent response models in `client.beta.CustomerAgent` have new names. The old models are removed.
+  - `create_customer_agent()`, `get_customer_agent()` and `update_customer_agent()` now return `CustomerAgentResponse20260415DataWrapper` instead of `CustomerAgentResponseDataWrapper`.
+  - `get_customer_agents()` now returns `CustomerAgentResponse20260415DataListWrapper` instead of `CustomerAgentResponseDataListWrapper`.
+  - `CustomerAgentResponse`, `CustomerAgentResponseData`, `CustomerAgentResponseDataWrapper` and `CustomerAgentResponseDataListWrapper` are removed. If you import these models or use them in type annotations or `isinstance` checks, switch to the new types.
+- **Breaking (beta):** The request models for `client.beta.CustomerAgent.update_customer_agent()` have new names. The old models are removed.
+  - `attributes` now takes `CustomerAgentUpdateRequest20260415Request` or `UpdateCustomerAgentAttributes`. It no longer takes `CustomerAgentUpdateRequestRequest`.
+  - `body` now takes `CustomerAgentUpdateRequest20260415RequestDataWrapper` or a dict. It no longer takes `CustomerAgentUpdateRequestRequestDataWrapper`.
+  - `CustomerAgentUpdateRequestRequest`, `CustomerAgentUpdateRequestRequestData` and `CustomerAgentUpdateRequestRequestDataWrapper` are removed. If you build update requests with these models, switch to the new types.
+
 ## [26.0.0b3] - revision 2026-10-15
 ### Added
 

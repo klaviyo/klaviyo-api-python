@@ -68,19 +68,19 @@ from .models import (
     ConversationUpdateRequestRequestDataWrapper,
     CustomerAgentCreateRequestRequest,
     CustomerAgentCreateRequestRequestDataWrapper,
+    CustomerAgentResponse20260415DataListWrapper,
+    CustomerAgentResponse20260415DataWrapper,
     CustomerAgentResponseCreateRequestRequest,
     CustomerAgentResponseCreateRequestRequestDataWrapper,
     CustomerAgentResponseCreateResponseDataWrapper,
-    CustomerAgentResponseDataListWrapper,
-    CustomerAgentResponseDataWrapper,
     CustomerAgentSkillValuesReportQueryRequest,
     CustomerAgentSkillValuesReportQueryRequestDataWrapper,
     CustomerAgentSkillValuesReportResponseDataWrapper,
     CustomerAgentToolValuesReportQueryRequest,
     CustomerAgentToolValuesReportQueryRequestDataWrapper,
     CustomerAgentToolValuesReportResponseDataWrapper,
-    CustomerAgentUpdateRequestRequest,
-    CustomerAgentUpdateRequestRequestDataWrapper,
+    CustomerAgentUpdateRequest20260415Request,
+    CustomerAgentUpdateRequest20260415RequestDataWrapper,
     CustomerAgentValuesReportQueryRequest,
     CustomerAgentValuesReportQueryRequestDataWrapper,
     CustomerAgentValuesReportResponseDataWrapper,
@@ -603,7 +603,7 @@ class AsyncCustomerAgent(Generic[_D]):
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
-    ) -> CustomerAgentResponseDataWrapper | _D | None:
+    ) -> CustomerAgentResponse20260415DataWrapper | _D | None:
         """Create Customer Agent.
 
         Creates the Customer Agent for the calling company.
@@ -636,9 +636,9 @@ class AsyncCustomerAgent(Generic[_D]):
             options=request_options,
         )
         return cast(
-            "CustomerAgentResponseDataWrapper | _D | None",
+            "CustomerAgentResponse20260415DataWrapper | _D | None",
             _to_response(
-                CustomerAgentResponseDataWrapper,
+                CustomerAgentResponse20260415DataWrapper,
                 raw,
                 return_dict=self._return_dict,
                 nullable=True,
@@ -2091,7 +2091,7 @@ class AsyncCustomerAgent(Generic[_D]):
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
-    ) -> CustomerAgentResponseDataWrapper | _D:
+    ) -> CustomerAgentResponse20260415DataWrapper | _D:
         """Get Customer Agent.
 
         Returns the Customer Agent resource for the calling company.
@@ -2113,9 +2113,9 @@ class AsyncCustomerAgent(Generic[_D]):
             options=request_options,
         )
         return cast(
-            "CustomerAgentResponseDataWrapper | _D",
+            "CustomerAgentResponse20260415DataWrapper | _D",
             _to_response(
-                CustomerAgentResponseDataWrapper,
+                CustomerAgentResponse20260415DataWrapper,
                 raw,
                 return_dict=self._return_dict,
                 nullable=False,
@@ -2144,7 +2144,7 @@ class AsyncCustomerAgent(Generic[_D]):
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
-    ) -> CustomerAgentResponseDataListWrapper | _D:
+    ) -> CustomerAgentResponse20260415DataListWrapper | _D:
         """Get Customer Agents.
 
         Returns the Customer Agent for the calling company.
@@ -2166,9 +2166,9 @@ class AsyncCustomerAgent(Generic[_D]):
             options=request_options,
         )
         return cast(
-            "CustomerAgentResponseDataListWrapper | _D",
+            "CustomerAgentResponse20260415DataListWrapper | _D",
             _to_response(
-                CustomerAgentResponseDataListWrapper,
+                CustomerAgentResponse20260415DataListWrapper,
                 raw,
                 return_dict=self._return_dict,
                 nullable=False,
@@ -3778,19 +3778,19 @@ class AsyncCustomerAgent(Generic[_D]):
     async def update_customer_agent(
         self,
         id: str,
-        body: CustomerAgentUpdateRequestRequestDataWrapper
+        body: CustomerAgentUpdateRequest20260415RequestDataWrapper
         | dict[str, Any]
         | None = None,
         *,
         attributes: UpdateCustomerAgentAttributes
-        | CustomerAgentUpdateRequestRequest
+        | CustomerAgentUpdateRequest20260415Request
         | None = None,
         fields_customer_agent: Annotated[
             list[_CustomerAgentFields] | None,
             Field(description="Return only a subset of fields in the response."),
         ] = None,
         request_options: RequestOptions | None = None,
-    ) -> CustomerAgentResponseDataWrapper | _D | None:
+    ) -> CustomerAgentResponse20260415DataWrapper | _D | None:
         """Update Customer Agent.
 
         Patches the Customer Agent resource for the calling company.
@@ -3809,7 +3809,7 @@ class AsyncCustomerAgent(Generic[_D]):
                 str(_x) for _x in fields_customer_agent
             )
         payload = _build_body(
-            CustomerAgentUpdateRequestRequestDataWrapper,
+            CustomerAgentUpdateRequest20260415RequestDataWrapper,
             body,
             resource_type="customer-agent",
             path_id=id,
@@ -3825,9 +3825,9 @@ class AsyncCustomerAgent(Generic[_D]):
             options=request_options,
         )
         return cast(
-            "CustomerAgentResponseDataWrapper | _D | None",
+            "CustomerAgentResponse20260415DataWrapper | _D | None",
             _to_response(
-                CustomerAgentResponseDataWrapper,
+                CustomerAgentResponse20260415DataWrapper,
                 raw,
                 return_dict=self._return_dict,
                 nullable=True,

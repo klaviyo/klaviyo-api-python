@@ -1076,7 +1076,7 @@ class CustomMetricPartialUpdateQueryAttributes(KlaviyoModel):
     definition: Annotated[
         CustomMetricDefinition | None,
         Field(
-            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result.",
+            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result. Filtering on `$extra` properties is not supported and         will return a 400 status code.",
             examples=[
                 {
                     "aggregation_method": "value",
@@ -1175,7 +1175,7 @@ class CustomMetricResponseAttributes(KlaviyoModel):
     definition: Annotated[
         CustomMetricDefinition,
         Field(
-            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result.",
+            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result. Filtering on `$extra` properties is not supported and         will return a 400 status code.",
             examples=[
                 {
                     "aggregation_method": "value",
@@ -1432,7 +1432,7 @@ class CustomMetricCreateQueryAttributes(KlaviyoModel):
     definition: Annotated[
         CustomMetricDefinition,
         Field(
-            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result.",
+            description="The definition of a custom metric. It is composed of a list of         `metric_groups`. Each group specifies how to query a particular metric with         customized filters and the value property to calculate conversion value measurements         (if applicable). The groups are combined with `AND` relationships, i.e., conversion         and conversion value measurements for each group will be added together to get the final         result. Filtering on `$extra` properties is not supported and         will return a 400 status code.",
             examples=[
                 {
                     "aggregation_method": "value",

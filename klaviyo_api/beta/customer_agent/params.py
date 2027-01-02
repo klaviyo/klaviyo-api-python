@@ -277,22 +277,6 @@ class CustomerAgentToneOfVoiceUpdateRequestParam(TypedDict, total=False):
     custom_instruction: str | None
 
 
-class CustomerAgentEscalationRuleRequestParam(TypedDict, total=False):
-    title: Required[str]
-    description: Required[str]
-    status: Required[Literal["enabled", "disabled"]]
-    countries: list[str] | tuple[str, ...] | None
-    languages: list[str] | tuple[str, ...] | None
-
-
-class CustomerAgentCommunicationStyleRequestParam(TypedDict, total=False):
-    title: Required[str]
-    description: Required[str]
-    status: Required[Literal["enabled", "disabled"]]
-    countries: list[str] | tuple[str, ...] | None
-    languages: list[str] | tuple[str, ...] | None
-
-
 class CustomerAgentHandoffUpdateRequestParam(TypedDict, total=False):
     mechanism: (
         Literal[
@@ -323,13 +307,29 @@ class CustomerAgentChannelsUpdateRequestParam(TypedDict, total=False):
     whatsapp: CustomerAgentChannelUpdateRequestParam | None
 
 
+class CustomerAgentEscalationRuleRequestParam(TypedDict, total=False):
+    title: Required[str]
+    description: Required[str]
+    status: Required[Literal["enabled", "disabled"]]
+    countries: list[str] | tuple[str, ...] | None
+    languages: list[str] | tuple[str, ...] | None
+
+
+class CustomerAgentCommunicationStyleRequestParam(TypedDict, total=False):
+    title: Required[str]
+    description: Required[str]
+    status: Required[Literal["enabled", "disabled"]]
+    countries: list[str] | tuple[str, ...] | None
+    languages: list[str] | tuple[str, ...] | None
+
+
 class UpdateCustomerAgentAttributes(TypedDict, total=False):
     name: str | None
     tone_of_voice: CustomerAgentToneOfVoiceUpdateRequestParam | None
-    escalation_rules: Sequence[CustomerAgentEscalationRuleRequestParam] | None
-    communication_styles: Sequence[CustomerAgentCommunicationStyleRequestParam] | None
     handoff: CustomerAgentHandoffUpdateRequestParam | None
     channels: CustomerAgentChannelsUpdateRequestParam | None
+    escalation_rules: Sequence[CustomerAgentEscalationRuleRequestParam] | None
+    communication_styles: Sequence[CustomerAgentCommunicationStyleRequestParam] | None
 
 
 class UpdateCustomerAgentConversationAttributes(TypedDict, total=False):
